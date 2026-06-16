@@ -1,5 +1,27 @@
 {
   "version": 2,
+  "builds": [
+    {
+      "src": "index.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "style.css",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "app.js",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "reports/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "dashboards/**",
+      "use": "@vercel/static"
+    }
+  ],
   "headers": [
     {
       "source": "/reports/(.*)",
