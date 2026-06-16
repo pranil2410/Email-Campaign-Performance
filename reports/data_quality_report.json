@@ -1,0 +1,9 @@
+{
+    "initial_record_count": 52570,
+    "missing_ids_removed": 33,
+    "duplicates_removed": 649,
+    "invalid_emails_removed": 410,
+    "age_imputed": 525,
+    "cities_standardized": 4491,
+    "final_clean_count": 51478
+}

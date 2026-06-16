@@ -1,0 +1,13 @@
+campaign_id,campaign_name,send_date,variant
+CAMP01A,Welcome_Discount - Variant A,2024-03-01,A
+CAMP01B,Welcome_Discount - Variant B,2024-03-02,B
+CAMP02A,Spring_Sale - Variant A,2024-04-30,A
+CAMP02B,Spring_Sale - Variant B,2024-05-01,B
+CAMP03A,Summer_Clearance - Variant A,2024-06-29,A
+CAMP03B,Summer_Clearance - Variant B,2024-06-30,B
+CAMP04A,Product_Newsletter - Variant A,2024-08-28,A
+CAMP04B,Product_Newsletter - Variant B,2024-08-29,B
+CAMP05A,Black_Friday_VIP - Variant A,2024-10-27,A
+CAMP05B,Black_Friday_VIP - Variant B,2024-10-28,B
+CAMP06A,Holiday_Gift_Guide - Variant A,2024-12-26,A
+CAMP06B,Holiday_Gift_Guide - Variant B,2024-12-27,B

@@ -1,0 +1,112 @@
+2026-06-16 20:43:44,232 [INFO] (PipelineOrchestrator) Initializing Email Marketing Pipeline...
+2026-06-16 20:43:46,216 [INFO] (PipelineOrchestrator) ==================================================
+2026-06-16 20:43:46,216 [INFO] (PipelineOrchestrator) STARTING STEP: 1. Synthetic Data Generation
+2026-06-16 20:43:46,217 [INFO] (PipelineOrchestrator) ==================================================
+2026-06-16 20:43:48,314 [INFO] (PipelineOrchestrator) COMPLETED STEP: 1. Synthetic Data Generation in 2.10 seconds.
+
+2026-06-16 20:43:48,314 [INFO] (PipelineOrchestrator) ==================================================
+2026-06-16 20:43:48,315 [INFO] (PipelineOrchestrator) STARTING STEP: 2. Data Validation & Cleaning
+2026-06-16 20:43:48,315 [INFO] (PipelineOrchestrator) ==================================================
+2026-06-16 20:43:48,315 [INFO] (src.validation) Loading raw subscribers from data/subscribers.csv...
+2026-06-16 20:43:48,521 [INFO] (src.validation) Cleaning complete. Cleaned subscribers: 51478
+2026-06-16 20:43:48,521 [INFO] (src.validation) Loading raw email events from data/email_events.csv...
+2026-06-16 20:43:48,576 [INFO] (src.validation) Filtered events. Kept 57614 out of 58492 events (removed subscribers dropped).
+2026-06-16 20:43:48,579 [INFO] (src.validation) Loading raw conversions from data/conversions.csv...
+2026-06-16 20:43:48,735 [INFO] (src.validation) Validation completed. Clean files generated.
+2026-06-16 20:43:48,739 [INFO] (PipelineOrchestrator) COMPLETED STEP: 2. Data Validation & Cleaning in 0.42 seconds.
+
+2026-06-16 20:43:48,739 [INFO] (PipelineOrchestrator) ==================================================
+2026-06-16 20:43:48,739 [INFO] (PipelineOrchestrator) STARTING STEP: 3. DB Schema Initialization & ETL Ingestion
+2026-06-16 20:43:48,739 [INFO] (PipelineOrchestrator) ==================================================
+2026-06-16 20:43:48,740 [INFO] (src.extract) Extracting cleaned datasets for database ingestion...
+2026-06-16 20:43:48,740 [INFO] (src.extract) Extracting subscribers from data\clean_subscribers.csv...
+2026-06-16 20:43:48,803 [INFO] (src.extract) Successfully loaded subscribers with shape (51478, 6)
+2026-06-16 20:43:48,803 [INFO] (src.extract) Extracting campaigns from data\campaigns.csv...
+2026-06-16 20:43:48,804 [INFO] (src.extract) Successfully loaded campaigns with shape (12, 4)
+2026-06-16 20:43:48,804 [INFO] (src.extract) Extracting email_events from data\clean_email_events.csv...
+2026-06-16 20:43:48,828 [INFO] (src.extract) Successfully loaded email_events with shape (57614, 5)
+2026-06-16 20:43:48,828 [INFO] (src.extract) Extracting conversions from data\clean_conversions.csv...
+2026-06-16 20:43:48,830 [INFO] (src.extract) Successfully loaded conversions with shape (375, 4)
+2026-06-16 20:43:48,868 [INFO] (src.transform) Initializing database schema...
+2026-06-16 20:43:48,900 [INFO] (src.transform) Database schema initialized successfully.
+2026-06-16 20:43:48,900 [INFO] (src.transform) Beginning database ingestion...
+2026-06-16 20:43:48,900 [INFO] (src.transform) Ingesting subscribers...
+2026-06-16 20:43:49,329 [INFO] (src.transform) Ingesting campaigns...
+2026-06-16 20:43:49,333 [INFO] (src.transform) Ingesting email events...
+2026-06-16 20:43:49,783 [INFO] (src.transform) Ingesting conversions...
+2026-06-16 20:43:49,789 [INFO] (src.transform) Data ingestion completed successfully.
+2026-06-16 20:43:49,789 [INFO] (src.transform) Verifying database ingestion row counts...
+2026-06-16 20:43:49,791 [INFO] (src.transform) Table 'subscribers' count: 51478 rows.
+2026-06-16 20:43:49,791 [INFO] (src.transform) Table 'campaigns' count: 12 rows.
+2026-06-16 20:43:49,792 [INFO] (src.transform) Table 'email_events' count: 57614 rows.
+2026-06-16 20:43:49,793 [INFO] (src.transform) Table 'conversions' count: 375 rows.
+2026-06-16 20:43:49,795 [INFO] (PipelineOrchestrator) COMPLETED STEP: 3. DB Schema Initialization & ETL Ingestion in 1.06 seconds.
+
+2026-06-16 20:43:49,795 [INFO] (PipelineOrchestrator) ==================================================
+2026-06-16 20:43:49,796 [INFO] (PipelineOrchestrator) STARTING STEP: 4. Demographic, Behavioral, and RFM Segmentation
+2026-06-16 20:43:49,796 [INFO] (PipelineOrchestrator) ==================================================
+2026-06-16 20:43:49,796 [INFO] (src.segmentation) Connecting to database at database/email_marketing.db to run segmentation...
+2026-06-16 20:43:50,075 [INFO] (src.segmentation) Loaded 51478 subscribers and 57614 email events.
+2026-06-16 20:43:50,892 [INFO] (src.segmentation) Writing segments data to database...
+2026-06-16 20:43:51,196 [INFO] (src.segmentation) Segmentation table created with 51478 subscriber records.
+2026-06-16 20:43:51,198 [INFO] (src.segmentation) Behavioral segment counts:
+behavioral_segment
+Dormant           42445
+At Risk            4816
+Active             3741
+Highly Engaged      476
+Name: count, dtype: int64
+2026-06-16 20:43:51,201 [INFO] (src.segmentation) RFM segment counts:
+rfm_segment
+Idle/Unengaged    30846
+Potential         20620
+Loyal                 8
+Churn Risk            4
+Name: count, dtype: int64
+2026-06-16 20:43:51,217 [INFO] (PipelineOrchestrator) COMPLETED STEP: 4. Demographic, Behavioral, and RFM Segmentation in 1.42 seconds.
+
+2026-06-16 20:43:51,218 [INFO] (PipelineOrchestrator) ==================================================
+2026-06-16 20:43:51,218 [INFO] (PipelineOrchestrator) STARTING STEP: 5. Statistical A/B Testing Engine
+2026-06-16 20:43:51,218 [INFO] (PipelineOrchestrator) ==================================================
+2026-06-16 20:43:51,218 [INFO] (src.ab_testing) Connecting to database at database/email_marketing.db to run A/B Testing...
+2026-06-16 20:43:51,436 [INFO] (src.ab_testing) Saving A/B test results to database...
+2026-06-16 20:43:51,450 [INFO] (src.ab_testing) Successfully processed 6 A/B test campaign pairs.
+2026-06-16 20:43:51,452 [INFO] (PipelineOrchestrator) COMPLETED STEP: 5. Statistical A/B Testing Engine in 0.23 seconds.
+
+2026-06-16 20:43:51,452 [INFO] (PipelineOrchestrator) ==================================================
+2026-06-16 20:43:51,452 [INFO] (PipelineOrchestrator) STARTING STEP: 6. ML-Based Anomaly Detection
+2026-06-16 20:43:51,452 [INFO] (PipelineOrchestrator) ==================================================
+2026-06-16 20:43:51,452 [INFO] (src.anomaly_detection) Connecting to database at database/email_marketing.db to run anomaly detection...
+2026-06-16 20:43:51,900 [INFO] (src.anomaly_detection) Loaded 51478 subscribers and 57614 events for anomaly detection.
+2026-06-16 20:43:51,932 [INFO] (src.anomaly_detection) Rule-based detection: Found 12 subscribers showing bot click behavior (>10 clicks/campaign).
+2026-06-16 20:43:51,957 [INFO] (src.anomaly_detection) Rule-based detection: Found 0 subscribers with bounce rate > 80%.
+2026-06-16 20:43:52,948 [INFO] (src.anomaly_detection) ML Isolation Forest: Flagged 1030 subscribers as multivariate outliers (2% contamination).
+2026-06-16 20:43:52,948 [INFO] (src.anomaly_detection) Consolidated: Identified 1030 unique anomalous subscribers.
+2026-06-16 20:44:00,061 [INFO] (src.anomaly_detection) Saved 1030 anomalies to reports/flagged_anomalies.csv
+2026-06-16 20:44:00,062 [INFO] (src.anomaly_detection) Writing flagged anomalies to database...
+2026-06-16 20:44:00,080 [INFO] (src.anomaly_detection) Database flagged_anomalies table created successfully.
+2026-06-16 20:44:00,096 [INFO] (PipelineOrchestrator) COMPLETED STEP: 6. ML-Based Anomaly Detection in 8.64 seconds.
+
+2026-06-16 20:44:00,097 [INFO] (PipelineOrchestrator) ==================================================
+2026-06-16 20:44:00,097 [INFO] (PipelineOrchestrator) STARTING STEP: 7. Business KPI Engine & Excel Report Automation
+2026-06-16 20:44:00,097 [INFO] (PipelineOrchestrator) ==================================================
+2026-06-16 20:44:00,097 [INFO] (src.reporting) Computing marketing metrics & KPIs...
+2026-06-16 20:44:00,627 [INFO] (src.reporting) Writing campaign_kpis to database...
+2026-06-16 20:44:00,755 [INFO] (src.reporting) Writing segment_kpis to database...
+2026-06-16 20:44:00,786 [INFO] (src.reporting) Compiles stats to reports/dashboard_data.json...
+2026-06-16 20:44:01,250 [INFO] (src.reporting) JSON report successfully exported.
+2026-06-16 20:44:01,261 [INFO] (src.reporting) Generating reports/Excel_Report.xlsx...
+2026-06-16 20:44:01,563 [INFO] (src.reporting) Excel report generated successfully.
+2026-06-16 20:44:01,568 [INFO] (src.reporting) All pipeline reporting deliverables generated successfully.
+2026-06-16 20:44:01,568 [INFO] (PipelineOrchestrator) COMPLETED STEP: 7. Business KPI Engine & Excel Report Automation in 1.47 seconds.
+
+2026-06-16 20:44:01,568 [INFO] (PipelineOrchestrator) ==================================================
+2026-06-16 20:44:01,568 [INFO] (PipelineOrchestrator) STARTING STEP: 8. Performance Dashboard Chart Rendering
+2026-06-16 20:44:01,568 [INFO] (PipelineOrchestrator) ==================================================
+2026-06-16 20:44:01,568 [INFO] (src.dashboard) Initializing dashboard plotting engine...
+2026-06-16 20:44:02,577 [INFO] (src.dashboard) Visual dashboard image created and saved to dashboards/dashboard.png
+2026-06-16 20:44:02,577 [INFO] (PipelineOrchestrator) COMPLETED STEP: 8. Performance Dashboard Chart Rendering in 1.01 seconds.
+
+2026-06-16 20:44:02,577 [INFO] (PipelineOrchestrator) ==================================================
+2026-06-16 20:44:02,577 [INFO] (PipelineOrchestrator) PIPELINE RUN COMPLETED SUCCESSFULLY!
+2026-06-16 20:44:02,577 [INFO] (PipelineOrchestrator) ==================================================

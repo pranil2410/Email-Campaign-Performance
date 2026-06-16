@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Marketing Performance & Audience Analytics Dashboard</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">▲</div>
+                <div class="logo-text">Antigravity <span>Analytics</span></div>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="overview">
+                    <span class="btn-icon">📊</span> Overview
+                </button>
+                <button class="nav-btn" data-tab="campaigns">
+                    <span class="btn-icon">✉️</span> Campaigns
+                </button>
+                <button class="nav-btn" data-tab="segments">
+                    <span class="btn-icon">👥</span> Segmentation
+                </button>
+                <button class="nav-btn" data-tab="ab-testing">
+                    <span class="btn-icon">⚖️</span> A/B Testing
+                </button>
+                <button class="nav-btn" data-tab="anomalies">
+                    <span class="btn-icon">⚠️</span> Anomalies
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="status-badge">
+                    <span class="indicator online"></span>
+                    Local SQLite Pipeline Connected
+                </div>
+                <p>Data updated on pipeline run</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="content-header">
+                <div>
+                    <h1>Email Campaign Performance</h1>
+                    <p class="subtitle">End-to-End Data Mining & Marketing Analytics Pipeline</p>
+                </div>
+                <div class="header-actions">
+                    <a href="reports/Excel_Report.xlsx" class="action-btn excel-download" download>
+                        <span>📥</span> Download Excel Report
+                    </a>
+                </div>
+            </header>
+
+            <!-- Loading overlay -->
+            <div id="loading" class="loading-overlay">
+                <div class="spinner"></div>
+                <p>Parsing pipeline metrics database...</p>
+            </div>
+
+            <!-- Tab Content: OVERVIEW -->
+            <section id="overview" class="tab-pane active">
+                <!-- KPI Stats Grid -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-info">
+                            <span class="kpi-label">Subscribers (Clean)</span>
+                            <h3 id="kpi-subs" class="kpi-value">0</h3>
+                        </div>
+                        <div class="kpi-chart-icon sub">👤</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-info">
+                            <span class="kpi-label">Total Revenue</span>
+                            <h3 id="kpi-revenue" class="kpi-value">$0</h3>
+                        </div>
+                        <div class="kpi-chart-icon rev">💰</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-info">
+                            <span class="kpi-label">Open Rate</span>
+                            <h3 id="kpi-opens" class="kpi-value">0%</h3>
+                        </div>
+                        <div class="kpi-chart-icon open">✉️</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-info">
+                            <span class="kpi-label">Click Rate (CTR)</span>
+                            <h3 id="kpi-ctr" class="kpi-value">0%</h3>
+                        </div>
+                        <div class="kpi-chart-icon click">🖱️</div>
+                    </div>
+                </div>
+
+                <!-- Top Charts -->
+                <div class="charts-row">
+                    <div class="chart-card glass">
+                        <h4>Pipeline Conversion Funnel</h4>
+                        <div class="chart-container">
+                            <canvas id="funnelChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card glass">
+                        <h4>Data Quality Audit Report</h4>
+                        <div class="dq-table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Validation Check</th>
+                                        <th>Metrics Impact</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dq-table-body">
+                                    <!-- Dynamic quality metrics -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab Content: CAMPAIGNS -->
+            <section id="campaigns" class="tab-pane">
+                <div class="charts-row">
+                    <div class="chart-card glass full-width">
+                        <h4>Engagement Rates & Revenue Contributions</h4>
+                        <div class="chart-container tall">
+                            <canvas id="campaignChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card glass margin-top">
+                    <h4>Campaign Performance Table</h4>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Campaign Name</th>
+                                    <th>Variant</th>
+                                    <th>Sent</th>
+                                    <th>Delivered</th>
+                                    <th>Open Rate</th>
+                                    <th>CTR</th>
+                                    <th>Conversions</th>
+                                    <th>Revenue</th>
+                                    <th>AOV</th>
+                                </tr>
+                            </thead>
+                            <tbody id="campaigns-table-body">
+                                <!-- Dynamic campaign rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab Content: SEGMENTS -->
+            <section id="segments" class="tab-pane">
+                <div class="charts-row">
+                    <div class="chart-card glass">
+                        <h4>RFM Cohort Distribution</h4>
+                        <div class="chart-container">
+                            <canvas id="rfmChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card glass">
+                        <h4>Revenue Contribution by Segment</h4>
+                        <div class="chart-container">
+                            <canvas id="segmentRevChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card glass margin-top">
+                    <h4>Segment Statistics & Cohort CLV</h4>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Segment Cohort</th>
+                                    <th>Segment Class</th>
+                                    <th>Subscribers</th>
+                                    <th>Open Rate</th>
+                                    <th>CTR</th>
+                                    <th>Conversions</th>
+                                    <th>Revenue</th>
+                                    <th>Cohort CLV</th>
+                                </tr>
+                            </thead>
+                            <tbody id="segments-table-body">
+                                <!-- Dynamic segment rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab Content: A/B TESTING -->
+            <section id="ab-testing" class="tab-pane">
+                <div class="card glass header-card">
+                    <div class="header-card-content">
+                        <h3>A/B Testing Significance Engine</h3>
+                        <p>Variant A is compared with Variant B using two-sample proportion Z-tests (Opens & CTR) and Chi-Square contingency testing (Conversions). Lifts are statistically certified at a 95% confidence interval (\(\alpha = 0.05\)).</p>
+                    </div>
+                </div>
+
+                <div class="ab-cards-grid" id="ab-cards-container">
+                    <!-- Dynamic A/B testing widgets -->
+                </div>
+            </section>
+
+            <!-- Tab Content: ANOMALIES -->
+            <section id="anomalies" class="tab-pane">
+                <div class="kpi-grid three-col">
+                    <div class="kpi-card anomaly-card">
+                        <div class="kpi-info">
+                            <span class="kpi-label">ML flagged Outliers</span>
+                            <h3 id="anom-ml-count" class="kpi-value">0</h3>
+                        </div>
+                        <span class="anom-badge-icon">🤖</span>
+                    </div>
+                    <div class="kpi-card anomaly-card">
+                        <div class="kpi-info">
+                            <span class="kpi-label">Excessive Clicks (Bots)</span>
+                            <h3 id="anom-bot-count" class="kpi-value">0</h3>
+                        </div>
+                        <span class="anom-badge-icon">🪲</span>
+                    </div>
+                    <div class="kpi-card anomaly-card">
+                        <div class="kpi-info">
+                            <span class="kpi-label">High Bounces (&gt;80%)</span>
+                            <h3 id="anom-bounce-count" class="kpi-value">0</h3>
+                        </div>
+                        <span class="anom-badge-icon">📨</span>
+                    </div>
+                </div>
+
+                <div class="card glass margin-top">
+                    <h4>Behavioral Flag Logs (Sample)</h4>
+                    <p class="table-subtitle">Identified via rule-based filters and Isolation Forest multivariate ML models.</p>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Subscriber ID</th>
+                                    <th>Email</th>
+                                    <th>Age</th>
+                                    <th>City</th>
+                                    <th>Engagement Score</th>
+                                    <th>Recency</th>
+                                    <th>Frequency</th>
+                                    <th>Monetary</th>
+                                    <th>Flag Reason</th>
+                                </tr>
+                            </thead>
+                            <tbody id="anomalies-table-body">
+                                <tr>
+                                    <td colspan="9" class="text-center">Loading anomalies database...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
